@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Rotación y retirada de opioides, equivalencias de benzodiacepinas y corticoides según guías españolas. Creado por Xesco.">
+<meta name="theme-color" content="#eef2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1520" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Rotación">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<title>Rotación de fármacos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2f7,#0d1520);--card:light-dark(#fff,#162232);--line:light-dark(#cfd8e3,#2c3d52);--ink:light-dark(#0b1b2b,#f2f6fb);--mut:light-dark(#46586c,#aebdcc);--sky:light-dark(#0a5bb0,#7cc4ff);--on:light-dark(#fff,#0d1520);--pink:light-dark(#c0264f,#ff7f9e);--wb:light-dark(#fdeef1,#3a1a24);--nb:light-dark(#e8f1fb,#1a2c42);--fld:light-dark(#f7f9fc,#0d1520)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}
+a{color:var(--sky)}
+input,select,button{font:inherit;font-size:16px}
+.scroll,pre{overflow-x:auto}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<style>
+@supports (padding:env(safe-area-inset-top)){
+ header{padding-top:calc(22px + env(safe-area-inset-top))}
+ .tabs{padding-top:env(safe-area-inset-top)}
+ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
+ html{scroll-padding-top:calc(72px + env(safe-area-inset-top))}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{padding:22px 16px 6px;max-width:1240px;margin:auto}
+header h1{font-weight:300;font-size:clamp(32px,7vw,52px);color:var(--sky)}
+header p{margin:6px 0 0;color:var(--mut);font-size:14px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs nav{display:flex;gap:6px;max-width:1240px;margin:auto;padding:8px 16px}
+.tabs a{flex:none;text-decoration:none;color:var(--ink);padding:10px 14px;border-radius:999px;border:1px solid var(--line);min-height:44px;display:flex;align-items:center;font-weight:600;font-size:15px}
+.tabs a[aria-current=page]{background:var(--sky);color:var(--on);border-color:var(--sky)}
+</style>
+<header>
+<h1>Rotación de fármacos</h1>
+<p>Opioides · benzodiacepinas · corticoides — creado por Xesco</p>
+</header>
+<div class="tabs"><nav class="scroll">
+<a href="#opioides">Opioides</a><a href="#retirada">Retirar opioides</a><a href="#benzodiacepinas">Benzodiacepinas</a><a href="#corticoides">Corticoides</a><a href="#tablas">Tablas y fuentes</a>
+</nav></div>
+
+<style>
+main{max-width:1240px;margin:auto;padding:16px}
+.panel h2{font-size:clamp(26px,5vw,36px);font-weight:600;margin:6px 0 14px}
+.grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.in label{display:block;margin-bottom:12px;font-size:14px;color:var(--mut)}
+.in select,.in input:not([type=checkbox]):not([type=range]){display:block;width:100%;margin-top:4px;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--fld);color:var(--ink)}
+.in input[type=range]{width:100%;min-height:44px;accent-color:var(--sky)}
+.chk{display:flex!important;gap:10px;align-items:center;min-height:44px;color:var(--ink)!important}
+.chk input{width:22px;height:22px;accent-color:var(--sky)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.big{font-size:clamp(30px,7vw,46px);font-weight:700;color:var(--sky);line-height:1.05}
+.sub{color:var(--mut);font-size:14px;margin:4px 0 12px}
+.steps{list-style:none;padding:0;margin:12px 0;border-top:1px solid var(--line)}
+.steps li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.steps .n{font-style:normal;font-weight:700;flex:none;width:26px;height:26px;border-radius:50%;background:var(--sky);color:var(--on);display:grid;place-items:center;font-size:14px}
+.warn{background:var(--wb);border:1px solid var(--pink);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}
+.note{background:var(--nb);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--sky);background:transparent;color:var(--sky);font-weight:600;cursor:pointer}
+button.pri{background:var(--sky);color:var(--on)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600}
+.src{font-size:13px;color:var(--mut)}
+details{margin-top:14px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--sky)}
+.legal{font-size:13px;color:var(--mut);border-top:1px solid var(--line);margin-top:24px;padding-top:12px}
+</style>
+<main>
+<div class="warn" style="margin-top:0">Herramienta de apoyo para profesionales. No sustituye al juicio clínico ni a la ficha técnica. Las equivalencias entre opioides son aproximadas: titula siempre según la respuesta del paciente.</div>
+
+<section class="panel" id="opioides">
+<h2>Rotación de opioides</h2>
+<div class="grid">
+<div class="card in">
+<label>Opioide actual<select id="oA"></select></label>
+<label id="oAFw">Pauta actual<select id="oAF"></select></label>
+<label><span id="oAu">Dosis total en 24 h (mg)</span><input id="oX" inputmode="decimal" value="60"></label>
+<label id="oRsw">Rescates en las últimas 24 h (mg totales del mismo opioide)<input id="oRs" inputmode="decimal" placeholder="0"></label>
+<label>Opioide nuevo<select id="oB"></select></label>
+<label id="oFw">Pauta del nuevo<select id="oF"></select></label>
+<label>Reducción de seguridad: <b id="oRv"></b><input type="range" id="oR" min="0" max="50" step="5" value="25"></label>
+<div class="src" style="margin:-6px 0 12px">Porcentaje que se resta a la dosis equivalente porque el paciente es más sensible al opioide nuevo de lo que indican las tablas (tolerancia cruzada incompleta). 25 % es lo habitual; 40–50 % en ancianos, frágiles, insuficiencia renal o hepática, dosis altas o rotación por efectos adversos. Se pone a 0 % sola si es el mismo fármaco por otra vía o el destino es metadona.</div>
+<div class="row2">
+<label>FG (mL/min)<select id="oFG"><option value="0">≥ 90</option><option value="1">60–89</option><option value="2">30–59</option><option value="3">15–29</option><option value="4">&lt; 15 o diálisis</option></select></label>
+<label>Hígado<select id="oH"><option value="0">Normal</option><option value="1">Insuficiencia hepática</option></select></label>
+</div>
+<label class="chk"><input type="checkbox" id="oBz">Benzodiacepinas u otros depresores del SNC</label>
+<label class="chk"><input type="checkbox" id="oFr">Anciano o frágil</label>
+</div>
+<div class="card" id="oOut"></div>
+</div>
+</section>
+
+<section class="panel" id="retirada" hidden>
+<h2>Retirada de opioides</h2>
+<div class="grid">
+<div class="card in">
+<label>Opioide<select id="tA"></select></label>
+<label><span id="tAu">Dosis total en 24 h (mg)</span><input id="tX" inputmode="decimal" value="120"></label>
+<label id="tFw">Pauta<select id="tF"></select></label>
+<label>Tiempo en tratamiento<select id="tD"><option value="0">Menos de 3 meses</option><option value="1">3 a 12 meses</option><option value="2">Más de 12 meses</option></select></label>
+<label><span id="tPv"></span><input type="range" id="tP" min="10" max="25" step="5" value="10"></label>
+<label>Al llegar a 1/3 de la dosis inicial, bajar 5 mg de DEM cada<select id="tW"><option value="2">2 semanas</option><option value="4">4 semanas</option></select></label>
+<label class="chk"><input type="checkbox" id="tU">Tratamiento de deshabituación (UCA)</label>
+</div>
+<div class="card" id="tOut"></div>
+</div>
+
+<div class="card in" style="margin-top:14px">
+<h3 style="font-size:24px;margin-bottom:4px">Escala COWS</h3>
+<p class="sub">Síndrome de abstinencia a opioides. Pásala en cada control de la retirada.</p>
+<div id="cows" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 14px"></div>
+<div class="big" id="cowsT"></div>
+<p class="sub" id="cowsI"></p>
+<div class="note"><b>Tratamiento sintomático</b> (dosis según ficha técnica): loperamida para la diarrea, ondansetrón o metoclopramida para las náuseas, paracetamol o AINE para las mialgias, y medidas de higiene del sueño para el insomnio. Si los síntomas son moderados o graves, no sigas bajando: mantén la dosis 1–2 semanas.</div>
+</div>
+</section>
+
+<section class="panel" id="benzodiacepinas" hidden>
+<h2>Benzodiacepinas</h2>
+<div class="grid">
+<div class="card in">
+<label>Benzodiacepina actual<select id="bA"></select></label>
+<label>Pauta actual<select id="bF"><option value="t">Dosis total en 24 h</option><option value="4">Cada 6 h</option><option value="3">Cada 8 h</option><option value="2" selected>Cada 12 h</option><option value="1">Cada 24 h / al acostarse</option></select></label>
+<label><span id="bXu">Dosis por toma (mg)</span><input id="bX" inputmode="decimal" value="1"></label>
+<label>Benzodiacepina nueva<select id="bB"></select></label>
+<h3 style="font-size:20px;margin:18px 0 8px">Pauta de retirada</h3>
+<label class="chk"><input type="checkbox" id="bD" checked>Pasar antes a diazepam</label>
+<label>Reducción por escalón: <b id="bPv"></b><input type="range" id="bP" min="5" max="25" step="5" value="10"></label>
+<label>Cada<select id="bW"><option value="1">1 semana</option><option value="2" selected>2 semanas</option><option value="4">4 semanas</option></select></label>
+<label class="chk"><input type="checkbox" id="bE">Anciano o insuficiencia hepática</label>
+</div>
+<div class="card" id="bOut"></div>
+</div>
+</section>
+
+<section class="panel" id="corticoides" hidden>
+<h2>Corticoides</h2>
+<div class="grid">
+<div class="card in">
+<label>Corticoide actual<select id="cA"></select></label>
+<label>Pauta actual<select id="cF"><option value="t">Dosis total en 24 h</option><option value="4">Cada 6 h</option><option value="3">Cada 8 h</option><option value="2">Cada 12 h</option><option value="1" selected>Cada 24 h</option></select></label>
+<label><span id="cXu">Dosis por toma (mg)</span><input id="cX" inputmode="decimal" value="40"></label>
+<label>Corticoide nuevo<select id="cB"></select></label>
+<h3 style="font-size:20px;margin:18px 0 8px">Pauta de retirada</h3>
+<label>Semanas de tratamiento<input id="cS" inputmode="decimal" value="6"></label>
+<label>Ritmo de retirada<select id="cR"><option value="0">Rápido (ciclos de menos de 3 meses)</option><option value="1">Estándar (ESE 2024)</option><option value="2">Lento (más de 12 meses)</option></select></label>
+<label class="chk"><input type="checkbox" id="cN">Toma una dosis por la noche</label>
+<label class="chk"><input type="checkbox" id="cC">Aspecto cushingoide</label>
+</div>
+<div class="card" id="cOut"></div>
+</div>
+</section>
+
+<section class="panel" id="tablas" hidden>
+<h2>Tablas y fuentes</h2>
+<div id="tabs2"></div>
+</section>
+
+<details class="card" id="hist"><summary>Historial de cálculos</summary><div id="histL"></div></details>
+
+<p class="legal">Versión de diciembre de 2026. Creado por Xesco. Herramienta de apoyo a la decisión: verifica las dosis con la ficha técnica (CIMA-AEMPS) y los protocolos de tu centro. La rotación desde metadona y los tratamientos de deshabituación corresponden a especialistas.</p>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const num=v=>{const x=parseFloat(String(v).replace(',','.'));return isFinite(x)?x:NaN};
+const f=(x,d=1)=>isFinite(x)?(Math.round(x*10**d)/10**d).toLocaleString('es-ES',{maximumFractionDigits:d}):'–';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pl=x=>x===12.5?'12':f(x,1);
+
+/* ---------- DATOS ---------- */
+const M25='Ministerio de Sanidad 2025',S24='SEFH Grupo Dolor 2024';
+const OP=[
+{id:'mo',n:'Morfina oral',m:'morfina',k:'oral',f:1,r:'1',s:'Referencia (DEM)',fq:[['LP cada 12 h',2,[5,10,15,30,60,100,200]],['LI cada 4 h',6,[5,10,20]],['LI cada 6 h',4,[5,10,20]],['LI cada 8 h',3,[5,10,20]]],rs:'mo'},
+{id:'msc',n:'Morfina subcutánea',m:'morfina',k:'par',f:2,r:'2',s:M25+' (oral:SC = 2:1)',fq:[['Bolos cada 4 h',6],['Bolos cada 6 h',4],['Infusor continuo 24 h',1]],rs:'msc'},
+{id:'miv',n:'Morfina intravenosa',m:'morfina',k:'par',f:3,r:'2–3',s:S24+' (oral:IV = 3:1)',fq:[['Bolos cada 4 h',6],['Bolos cada 6 h',4],['Perfusión continua',24]],rs:'miv'},
+{id:'oo',n:'Oxicodona oral (± naloxona)',m:'oxicodona',k:'oral',f:1.5,r:'1,5–2',s:M25+' (80 mg ≈ 120 mg DEM); la SEFH usa 2',fq:[['LP cada 12 h',2,[5,10,20,40,80]],['LI cada 4 h',6,[5,10,20]],['LI cada 6 h',4,[5,10,20]]],rs:'oo'},
+{id:'op',n:'Oxicodona SC/IV',m:'oxicodona',k:'par',f:3,r:'3',s:'Ficha técnica (oral:parenteral = 2:1)',fq:[['Bolos cada 4 h',6],['Bolos cada 6 h',4],['Perfusión continua',24]],rs:'op'},
+{id:'hm',n:'Hidromorfona oral LP',m:'hidromorfona',k:'oral',f:5,r:'5',s:M25+' (4 mg ≈ 20 mg DEM)',fq:[['LP cada 24 h',1,[4,8,16,32,64]]],rs:'mo'},
+{id:'tp',n:'Tapentadol oral LP',m:'tapentadol',k:'oral',f:0.4,r:'0,4–0,5',s:S24+' (300 mg ≈ 120 mg DEM)',mx:500,fq:[['LP cada 12 h',2,[25,50,100,150,200,250]]],rs:'mo'},
+{id:'tr',n:'Tramadol oral',m:'tramadol',k:'oral',f:0.1,r:'0,1–0,2',s:M25+' (×0,1); la SEFH usa ×0,2',mx:400,fq:[['LP cada 12 h',2,[50,100,150,200]],['LI cada 6 h',4,[50]],['LI cada 8 h',3,[50]]],rs:'tr'},
+{id:'cd',n:'Codeína oral',m:'codeína',k:'oral',f:0.1,r:'0,1–0,15',s:'Tabla habitual (el Ministerio no da factor)',mx:240,fq:[['Cada 4 h',6,[30]],['Cada 6 h',4,[30]]],rs:'cd'},
+{id:'ft',n:'Fentanilo transdérmico',m:'fentanilo',k:'td',f:2.4,r:'2,4',s:M25+' (50 µg/h ≈ 120 mg DEM)',p:[100,75,50,25,12.5],ch:'cada 72 h',rs:'mo'},
+{id:'fi',n:'Fentanilo IV (perfusión)',m:'fentanilo',k:'perf',f:7.2,r:'3,6–7,2',s:'Tabla habitual (morfina IV:fentanilo IV = 100:1); no figura en Ministerio ni SEFH',rs:'miv'},
+{id:'bt',n:'Buprenorfina transdérmica',m:'buprenorfina',k:'td',f:60/35,r:'1,7',s:S24+' (35 µg/h ≈ 60 mg DEM)',ch:'5–20 µg/h cada 7 días; 35–70 µg/h cada 96 h',rs:'mo'},
+{id:'bs',n:'Buprenorfina sublingual',m:'buprenorfina',k:'oral',f:75,r:'75',s:M25+' (0,8 mg/día ≈ 35 µg/h)',fq:[['Cada 6 h',4,[0.2]],['Cada 8 h',3,[0.2]]],rs:'mo'},
+{id:'mt',n:'Metadona oral',m:'metadona',k:'met',f:4,r:'4–12 (según dosis)',s:'Ripamonti (como destino); '+M25+' tabla 2 (como origen)',fq:[['Cada 8 h',3,[2.5]],['Cada 12 h',2,[2.5]],['Cada 24 h',1,[2.5]]],rs:'mo'},
+{id:'pt',n:'Petidina IV/IM',m:'petidina',k:'par',f:0.3,r:'0,3–0,4',s:'Tabla habitual; evitar en uso continuado',fq:[['Cada 4 h',6],['Cada 6 h',4]],rs:'miv',av:1},
+{id:'fm',n:'Fentanilo transmucoso',m:'fentanilo',k:'tm',f:NaN,r:'—',s:'Ficha técnica: titulación independiente',rs:null}
+];
+const by=id=>OP.find(o=>o.id===id);
+const ripa=d=>d<=90?4:d<=300?8:12;
+const metMin=m=>m<=20?4:m<=40?8:m<=60?10:12;
+const FGL=['≥ 90','60–89','30–59','15–29','< 15 o diálisis'];
+const REN={morfina:['100 %','Reducir 25–50 % o ampliar intervalo','Evitar (algunos autores)','No usar'],
+oxicodona:['Reducir 50 %','Reducir 50–75 % y ampliar intervalo','No recomendada','No recomendada'],
+hidromorfona:['100 %','Reducir 50 %','Reducir 75 % y ampliar intervalo','Con precaución (metabolito neurotóxico)'],
+fentanilo:['100 %','100 %','100 %, vigilar toxicidad','Utilizable; no dializable'],
+buprenorfina:['100 %','100 %','100 %','Utilizable; no dializable'],
+tapentadol:['100 %','No recomendado','No recomendado','No recomendado'],
+tramadol:['100 %','Reducir 50 % o cada 12 h','No usar formas LP','No recomendado'],
+metadona:['Utilizable','Cinética impredecible: puede requerir ajuste','Puede requerir ajuste','Utilizable; no dializable; vigilar QT y electrolitos'],
+'codeína':['100 %','Precaución*','Evitar*','Evitar*'],
+petidina:['Evitar*','Evitar*','Evitar*','Evitar*']};
+const HEP={morfina:'Iniciar con el 50 % de la dosis; evitar en cirrosis con insuficiencia renal',fentanilo:'Iniciar con el 50 %',oxicodona:'Iniciar con el 25–50 %; prolongar intervalos si es avanzada',tapentadol:'Moderada: iniciar con 50 mg, máximo 150 mg/día. Grave: no recomendado',hidromorfona:'Moderada: iniciar con el 25 %; prolongar intervalos',buprenorfina:'Iniciar con el 50 %',metadona:'Reducir dosis; si es grave, más riesgo de encefalopatía',tramadol:'Máximo 100 mg/día; ampliar intervalo; evitar LP si es grave','codeína':'Evitar* (profármaco, respuesta impredecible)',petidina:'Evitar*'};
+
+const BZ=[['Diazepam',10,'20–100 (metabolito activo hasta 200)','Larga','NHS SPS 2021'],['Alprazolam',0.5,'6–12','Corta-intermedia','NHS SPS 2021'],['Bromazepam',6,'10–20','Intermedia','Ashton (no figura en NHS)'],['Clobazam',20,'12–60','Larga','NHS SPS 2021'],['Clonazepam',0.5,'18–50','Larga','NHS SPS 2021'],['Clorazepato dipotásico',15,'36–200 (desmetildiazepam)','Larga','Ashton (no figura en NHS)'],['Clordiazepóxido',25,'5–30 (metabolito 36–200)','Larga','NHS SPS 2021'],['Lorazepam',1,'10–20','Intermedia','NHS SPS 2021'],['Lormetazepam',1.5,'10–12','Intermedia','NHS SPS 2021 (rango 1–2)'],['Oxazepam',30,'4–15','Corta-intermedia','NHS SPS 2021'],['Zolpidem',20,'2–3','Corta','NHS SPS 2021'],['Zopiclona',15,'5–6','Corta','NHS SPS 2021']];
+const CS=[['Hidrocortisona',20,1,'8–12',null,'SEEN / ESE 2024'],['Cortisona',25,0.8,'8–12',null,'Tabla clásica'],['Prednisona',5,0.8,'12–36',null,'SEEN / ESE 2024'],['Prednisolona',5,0.8,'12–36',null,'SEEN / ESE 2024'],['Metilprednisolona',4,0.5,'12–36',null,'SEEN / ESE 2024'],['Triamcinolona',4,0,'12–36',null,'ESE 2024'],['Deflazacort',6,0,'12–36',7.5,'Ficha técnica (otras tablas: 7,5)'],['Dexametasona',0.75,0,'36–72',0.5,'Tabla clásica 0,75; ESE 2024: 0,5'],['Betametasona',0.6,0,'36–72',0.5,'Tabla clásica 0,6; ESE 2024: 0,5']];
+
+/* ---------- UTILIDADES ---------- */
+const opt=(arr,sel)=>arr.map((a,i)=>`<option value="${i}"${i===sel?' selected':''}>${esc(a)}</option>`).join('');
+function combo(t,pres){const u=Math.min(...pres);let q=Math.floor(t/u+1e-9)*u;q=Math.round(q*100)/100;let r=q;const parts=[];for(const p of [...pres].sort((a,b)=>b-a)){const k=Math.floor(r/p+1e-9);if(k){parts.push(`${k} × ${pl(p)}`);r=Math.round((r-k*p)*100)/100}}return{q,t:parts.join(' + ')}}
+function patch(o,x){let st,ps;if(o.id==='ft'){st=12.5;ps=[100,75,50,25,12.5]}else if(x>=35){st=17.5;ps=[70,52.5,35]}else{st=5;ps=[20,10,5]}const c=combo(Math.floor(x/st+1e-9)*st,ps);return c}
+function copy(txt,btn){const done=()=>{btn.textContent='Copiado';setTimeout(()=>btn.textContent='Copiar',1500)};try{navigator.clipboard.writeText(txt).then(done,()=>fallback(txt,done))}catch(e){fallback(txt,done)}}
+function fallback(t,done){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}
+let H=[];try{H=JSON.parse(localStorage.getItem('rotfar.hist')||'[]')}catch(e){}
+function saveH(txt){H.unshift({t:new Date().toLocaleString('es-ES'),x:txt});H=H.slice(0,15);try{localStorage.setItem('rotfar.hist',JSON.stringify(H))}catch(e){}renderH();$('#hist').open=true}
+function renderH(){$('#histL').innerHTML=H.length?H.map(h=>`<div class="note"><div class="src">${esc(h.t)}</div><div style="white-space:pre-line">${esc(h.x)}</div></div>`).join(''):'<p class="sub">Aún no has guardado ningún cálculo.</p>'}
+function btns(id){return `<div class="btns"><button class="pri" data-c="${id}">Copiar</button><button data-s="${id}">Guardar en historial</button></div>`}
+const TXT={};
+document.addEventListener('click',e=>{const c=e.target.closest('[data-c]'),s=e.target.closest('[data-s]');if(c)copy(TXT[c.dataset.c]||'',c);if(s){saveH(TXT[s.dataset.s]||'');s.textContent='Guardado'}});
+
+/* ---------- OPIOIDES ---------- */
+$('#oA').innerHTML=OP.map(o=>`<option value="${o.id}">${esc(o.n)}</option>`).join('');
+$('#oB').innerHTML=OP.map(o=>`<option value="${o.id}"${o.id==='oo'?' selected':''}>${esc(o.n)}</option>`).join('');
+const unitLbl=o=>o.k==='td'||o.k==='perf'?'Dosis actual (µg/h)':'Dosis total en 24 h (mg)';
+const SF=[['Dosis total en 24 h',1,'t'],['Cada 4 h',6],['Cada 6 h',4],['Cada 8 h',3],['Cada 12 h',2],['Cada 24 h',1],['Perfusión continua (mg/h)',24,'p']];
+const srcOn=a=>!['td','perf','tm'].includes(a.k);
+function oSrc(){const a=by($('#oA').value),on=srcOn(a);$('#oAFw').hidden=!on;$('#oRsw').hidden=!on;if(on)$('#oAF').innerHTML=SF.map((x,i)=>x[2]!=='p'||a.k==='par'?`<option value="${i}">${x[0]}</option>`:'').join('')}
+function oFreq(){const b=by($('#oB').value);$('#oFw').hidden=!b.fq;if(b.fq)$('#oF').innerHTML=opt(b.fq.map(x=>x[0]),0)}
+function oDefRed(){const a=by($('#oA').value),b=by($('#oB').value);$('#oR').value=(a.m===b.m||b.id==='mt')?0:25}
+function timing(a,b){const L=[];
+if(a.k==='td')L.push(`Retira el parche y empieza el nuevo opioide a las 12 h${a.id==='bt'?' (12–24 h con buprenorfina)':''}; mientras tanto, usa rescates (SEFH 2024).`);
+else if(b.k==='td')L.push('Coloca el parche y mantén el opioide previo durante 12 h: si era LP cada 12 h, da la última toma al poner el parche (SEFH 2024). El parche tarda 12–24 h en hacer efecto.');
+else L.push('Empieza el nuevo opioide a la hora en que tocaba la siguiente dosis del previo; si era de liberación prolongada, 10–12 h después de la última toma (SEFH 2024).');
+if(b.id==='mt')L.push('La metadona se inicia de inmediato, repartida cada 8 h, empezando por la dosis más baja posible (SEFH 2024).');
+L.push('Reevalúa a diario y titula un 30–50 % cada 2–3 días según dolor y efectos adversos (Ministerio 2025).');return L}
+const HN={6:'Cada 4 h',4:'Cada 6 h',3:'Cada 8 h',2:'Cada 12 h',1:'Cada 24 h'};
+function intervals(b,fin){if(!b.fq)return[];const li=(b.fq.find(q=>q[1]>=3&&q[2])||[])[2],rows=[];
+const ns=b.k==='par'?[6,4,3]:b.k==='met'?[3,2,1]:[6,4,3,2,1];
+for(const n of ns){if(b.id==='tr'&&n===6)continue;const e=b.fq.find(q=>q[1]===n&&!/Infusor/.test(q[0]));let lab,pr;
+if(e){lab=e[0];pr=e[2]}else if(b.k==='par'){lab='Bolos c'+HN[n].slice(1);pr=null}else if(li&&n>=3){lab=(b.k==='oral'?'LI c':'C')+HN[n].slice(1);pr=li}else continue;
+const d=fin/n;let r;if(pr){const c=combo(d,pr);r=c.q>0?`${c.t} mg (${f(c.q)} mg)`:`menor que ${pl(Math.min(...pr))} mg`}else r=`${f(Math.floor(d*2+1e-9)/2)} mg`;rows.push([lab,f(d),r])}
+for(const q of b.fq){if(q[1]===24)rows.push([q[0],f(fin/24,2)+' mg/h','—']);if(/Infusor/.test(q[0]))rows.push([q[0],f(fin)+' mg/24 h','—'])}
+return rows}
+function calcO(){
+const a=by($('#oA').value),b=by($('#oB').value),xi=num($('#oX').value),red=+$('#oR').value/100;
+let x=xi,srcT=`${f(xi)} µg/h`;const sf=SF[+$('#oAF').value]||SF[0];
+if(srcOn(a)){const rsc=num($('#oRs').value)||0;x=(sf[2]==='t'?xi:xi*sf[1])+rsc;srcT=(sf[2]==='t'?`${f(xi)} mg/24 h`:sf[2]==='p'?`${f(xi,2)} mg/h × 24 h`:`${f(xi)} mg ${sf[0].toLowerCase()} (× ${sf[1]})`)+(rsc?` + ${f(rsc)} mg de rescates`:'')+(sf[2]==='t'&&!rsc?'':` = ${f(x)} mg/24 h`)}
+$('#oAu').textContent=!srcOn(a)?'Dosis actual (µg/h)':sf[2]==='t'?'Dosis total en 24 h (mg)':sf[2]==='p'?'Ritmo de perfusión (mg/h)':'Dosis por toma (mg)';$('#oRv').textContent=$('#oR').value+' %';
+const out=$('#oOut'),W=[];
+if(a.k==='tm'||b.k==='tm'){out.innerHTML='<div class="warn">El fentanilo transmucoso no tiene equivalencia proporcional con otros opioides: se titula de forma independiente, empezando por la dosis más baja, según la ficha técnica.</div>';return}
+if(!(x>0)){out.innerHTML='<p class="sub">Introduce la dosis actual.</p>';return}
+if(a.id==='mt'){const fm=metMin(x);out.innerHTML=`<div class="big">${f(x*fm,0)} mg DEM/día</div><p class="sub">Estimación de riesgo: metadona ${f(x)} mg × ${fm} (${M25}, tabla 2).</p><div class="warn">La rotación desde metadona no se calcula: según el Ministerio debe hacerla un especialista (Paliativos o Unidad del Dolor). La DEM de arriba sirve para estimar el riesgo, no para convertir la dosis.</div>`;return}
+const unA=a.k==='td'||a.k==='perf'?'µg/h':'mg/24 h';
+const dem=x*a.f;
+let raw,rt='';if(b.id==='mt'){const r=ripa(dem);raw=dem/r;rt=`${f(dem)} ÷ ${r} (ratio de Ripamonti según la DEM)`}else{raw=dem/b.f;rt=`${f(dem)} ÷ ${f(b.f,3)}`}
+const fin=raw*(1-red);
+const finDem=b.id==='mt'?fin*ripa(dem):fin*b.f;
+let head='',per='';
+if(b.k==='td'){const c=patch(b,fin),st=b.id==='ft'?12.5:(fin>=35?17.5:5),up=Math.ceil(fin/st-1e-9)*st,cu=patch(b,up);head=`${f(fin)} µg/h`;per=(c.q>0?`Parches: ${c.t} µg/h (${pl(c.q)} µg/h, redondeo a la baja)`:'Por debajo del parche más pequeño')+(cu.q>c.q?`; o ${cu.t} µg/h (${pl(cu.q)} µg/h, redondeo al alza) si no es frágil y el dolor está mal controlado`:'')+`. Cambio ${b.ch}.`}
+else if(b.k==='perf'){head=`${f(fin)} µg/h`;per=`Perfusión continua de ${f(fin)} µg/h (${f(fin*24,0)} µg en 24 h).`}
+else{head=`${f(fin)} mg/24 h`;const q=b.fq[+$('#oF').value]||b.fq[0];const n=q[1],d=fin/n;
+if(n===24)per=`Perfusión continua de ${f(d,2)} mg/h.`;else if(n===1&&b.k==='par')per=`${f(fin)} mg en infusor de 24 h.`;
+else if(q[2]){const c=combo(d,q[2]);per=c.q>0?`${q[0]}: ${f(d)} mg por toma → ${c.t} mg (${f(c.q)} mg por toma, redondeado a la baja).`:`${q[0]}: ${f(d,2)} mg por toma, menos que la presentación más pequeña (${pl(Math.min(...q[2]))} mg).`}
+else per=`${q[0]}: ${f(d)} mg por dosis.`}
+const R=by(b.rs);let resc='';if(R){const lo=finDem*0.10/R.f,hi=finDem*0.15/R.f;resc=`${f(lo)}–${f(hi)} mg de ${R.n.toLowerCase()}${R.k==='oral'?' de liberación inmediata':' en bolo'}, hasta cada 1–2 h si precisa`}
+const mx=Math.max(dem,finDem);
+if(mx>=90)W.push(`≥ 90 mg DEM/día (${f(mx,0)} mg): riesgo alto de sobredosis. Reevalúa la indicación y valora naloxona disponible.`);
+if(b.mx&&fin>b.mx)W.push(`Supera la dosis máxima de ${b.m} (${b.mx} mg/día): elige un opioide mayor.`);
+if(b.av)W.push('Petidina: no recomendada en uso continuado (metabolito normeperidina, convulsiones).');
+if(b.id==='mt')W.push('Metadona: vida media larga y variable (acumulación hasta 5–7 días), prolonga el QT (ECG previo) y tiene muchas interacciones. La ratio ya incluye la tolerancia cruzada. El Ministerio recomienda que la conversión la haga un especialista.');
+if(b.id==='fi'||a.id==='fi')W.push('Fentanilo IV: equivalencia poco fiable en críticos con sedoanalgesia. Titula a pie de cama.');
+if(b.id==='ft')W.push('La ficha técnica del fentanilo transdérmico usa una tabla aún más conservadora; no pongas parches en pacientes sin tolerancia previa a opioides.');
+if($('#oBz').checked)W.push('Opioides + benzodiacepinas: riesgo aumentado de depresión respiratoria. Usa la menor dosis eficaz y valora reducir la benzodiacepina.');
+if(a.m===b.m&&red>0)W.push('Mismo fármaco por otra vía: normalmente no se aplica reducción por tolerancia cruzada.');
+const fg=+$('#oFG').value,hp=+$('#oH').value,fr=$('#oFr').checked;
+const adj=[];
+if(fg>0&&REN[b.m])adj.push(`<b>Renal (FG ${FGL[fg]}):</b> ${esc(REN[b.m][fg-1])}`);
+if(hp&&HEP[b.m])adj.push(`<b>Hepática:</b> ${esc(HEP[b.m])}. En general: menor dosis, reducir 25–50 % y prolongar intervalos (Ministerio 2025).`);
+if(fr)adj.push('<b>Anciano o frágil:</b> usa la reducción alta (40–50 %) y titula más despacio.');
+if(fg>=3)adj.push('Con FG &lt; 30 son de elección fentanilo o buprenorfina (sin ajuste).');
+const S=[`${a.n}: ${srcT}`,`Equivalente de morfina oral: ${f(x)} × ${f(a.f,3)} = <b>${f(dem)} mg DEM/día</b>`,`Equivalente de ${b.n.toLowerCase()}: ${rt} = ${f(raw)} ${b.k==='td'||b.k==='perf'?'µg/h':'mg/24 h'}`,`Reducción de seguridad del ${f(red*100,0)} %: <b>${head}</b>`];
+const tm=timing(a,b);
+const IV=intervals(b,fin);
+out.innerHTML=`<div class="sub">Nueva pauta de ${esc(b.n.toLowerCase())}</div><div class="big">${head}</div><p style="margin:8px 0">${per}</p>${IV.length?`<details open><summary>Dosis según intervalo</summary><div class="scroll"><table class="stack"><thead><tr><th>Pauta</th><th>Dosis por toma</th><th>Con presentaciones (a la baja)</th></tr></thead><tbody>${IV.map(r=>`<tr><td>${esc(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div></details>`:''}${resc?`<p style="margin:8px 0"><b>Rescate:</b> ${resc} (10–15 % de la dosis diaria).</p>`:''}
+<details open><summary>Ver cálculo</summary><ol class="steps">${S.map((s,i)=>`<li><i class="n">${i+1}</i><span>${s}</span></li>`).join('')}</ol><p class="src">Factor de ${esc(a.n)}: ${esc(a.s)}. Factor de ${esc(b.n)}: ${esc(b.s)}. Reducción de seguridad (tolerancia cruzada incompleta): 25–50 % (Ministerio 2025; SEFH 2024).</p></details>
+${W.map(w=>`<div class="warn">${w}</div>`).join('')}${adj.map(w=>`<div class="note">${w}</div>`).join('')}
+<div class="note"><b>Cuándo empezar</b><br>${tm.join('<br>')}</div>${btns('o')}`;
+TXT.o=(IV.length?'':'')+`Rotación: ${a.n} ${srcT} (${f(dem)} mg DEM/día) → ${b.n} ${head} (reducción ${f(red*100,0)} %). ${per.replace(/<[^>]+>/g,'')}${resc?' Rescate: '+resc+'.':''}`+(IV.length?'\n'+IV.map(r=>`${r[0]}: ${r[1]}${/mg/.test(r[1])?'':' mg'}`).join('\n'):'');
+}
+$('#oA').addEventListener('change',()=>{oSrc();oDefRed();calcO()});
+$('#oB').addEventListener('change',()=>{oFreq();oDefRed();calcO()});
+['#oX','#oAF','#oRs','#oR','#oF','#oFG','#oH','#oBz','#oFr'].forEach(s=>$(s).addEventListener('input',calcO));
+oSrc();oFreq();calcO();
+
+/* ---------- RETIRADA ---------- */
+const TO=OP.filter(o=>['mo','oo','hm','tp','tr','cd','ft','bt','bs','mt'].includes(o.id));
+$('#tA').innerHTML=TO.map(o=>`<option value="${o.id}">${esc(o.n)}</option>`).join('');
+const PCT=[[10,25,'semana',1],[10,25,'mes',4],[5,10,'mes',4]];
+function tFreq(){const a=by($('#tA').value);$('#tFw').hidden=!a.fq;if(a.fq)$('#tF').innerHTML=opt(a.fq.map(x=>x[0]),0);$('#tAu').textContent=unitLbl(a)}
+function tDur(){const p=PCT[+$('#tD').value];const r=$('#tP');r.min=p[0];r.max=p[1];r.value=p[0];$('#tW').value=+$('#tD').value===2?4:2}
+function calcT(){
+const a=by($('#tA').value),x=num($('#tX').value),p=PCT[+$('#tD').value],pc=+$('#tP').value,out=$('#tOut');
+$('#tPv').innerHTML=`Reducción: <b>${pc} %</b> de la dosis inicial cada ${p[2]}`;
+if($('#tU').checked&&(a.id==='mt'||a.id==='bs')){out.innerHTML='<div class="warn">Metadona o buprenorfina en tratamiento de deshabituación: la app no calcula la retirada. Deriva o consulta con la Unidad de Conductas Adictivas.</div>';TXT.t='';return}
+if(!(x>0)){out.innerHTML='<p class="sub">Introduce la dosis actual.</p>';return}
+const fac=a.id==='mt'?metMin:(()=>a.f);
+let gran,n=1,q=null,unit='mg/24 h',minD;
+if(a.k==='td'){unit='µg/h';gran=d=>patch(a,d).q;minD=a.id==='ft'?12.5:5}
+else{q=a.fq[+$('#tF').value]||a.fq[0];n=q[1];const u=Math.min(...q[2]);gran=d=>Math.round(d/(u*n))*u*n;minD=u*n}
+const third=x/3,dec=x*pc/100,w2=+$('#tW').value,rows=[{w:0,d:x}];let d=x,w=0,g=0;
+while(d>0&&g++<80){let nd,ww;if(d>third+1e-6){nd=d-dec;ww=p[3]}else{nd=d-5/fac(d);ww=w2}
+let r=gran(Math.max(nd,0));if(r>=d)r=gran(d)-(a.k==='td'?(a.id==='ft'?12.5:5):minD);
+w+=ww;if(r<minD-1e-6||r<=0){rows.push({w,d:0});break}d=Math.round(r*100)/100;rows.push({w,d})}
+const desc=r=>{if(r.d===0)return a.k==='td'?'Retirar el parche':'Suspender';if(a.k==='td'){const c=patch(a,r.d);return `${c.t} µg/h`}const c=combo(r.d/n,q[2]);return `${c.t} mg ${q[0].toLowerCase()}`};
+out.innerHTML=`<div class="sub">Pauta orientativa de ${esc(a.n.toLowerCase())}</div><div class="big">${f(rows[rows.length-1].w,0)} semanas</div><p class="sub">${rows.length-1} escalones. Bajada del ${pc} % de la dosis inicial cada ${p[2]} hasta 1/3 (${f(third)} ${unit}); después, 5 mg de DEM cada ${w2} semanas.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Semana</th><th>Dosis</th><th>DEM/día</th><th>Pauta</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${f(r.w,0)}</td><td>${r.d?f(r.d)+' '+unit:'—'}</td><td>${r.d?f(r.d*fac(r.d),0)+' mg':'0'}</td><td>${esc(desc(r))}</td></tr>`).join('')}</tbody></table></div>
+<div class="note">Si aparece abstinencia (COWS ≥ 13) o empeoran el dolor o la función: mantén la dosis, no vuelvas a subir y reanuda la bajada cuando se estabilice. Las pausas forman parte de la pauta.</div>
+<div class="warn">Tras la retirada se pierde la tolerancia: volver a la dosis previa puede causar una sobredosis. Valora naloxona en domicilio. No retires de forma brusca. En cuidados paliativos, consulta antes con el equipo de Paliativos.</div>
+${a.k==='td'?'<div class="note">Cuando la dosis ya no se pueda reducir con parches, valora pasar a un opioide oral de liberación prolongada a dosis baja para terminar la retirada.</div>':''}
+<p class="src">Fuentes: ${M25}, anexo 7 (ritmos por duración y frenado a 1/3); protocolo de suspensión de opioides del SERGAS. Dosis redondeadas a presentaciones habituales: comprueba en CIMA.</p>${btns('t')}`;
+TXT.t=`Retirada de ${a.n} desde ${f(x)} ${unit}: ${pc} % de la dosis inicial cada ${p[2]}, luego 5 mg DEM cada ${w2} sem.\n`+rows.map(r=>`Sem ${f(r.w,0)}: ${desc(r)}`).join('\n');
+}
+$('#tA').addEventListener('change',()=>{tFreq();calcT()});
+$('#tD').addEventListener('change',()=>{tDur();calcT()});
+['#tX','#tF','#tP','#tW','#tU'].forEach(s=>$(s).addEventListener('input',calcT));
+tFreq();tDur();calcT();
+
+/* COWS */
+const CW=[['Pulso en reposo',[['≤ 80 lpm',0],['81–100',1],['101–120',2],['> 120',4]]],['Sudoración (última media hora)',[['Ni escalofríos ni rubor',0],['Refiere escalofríos o rubor',1],['Rubor o humedad facial visibles',2],['Gotas de sudor en frente o cara',3],['Sudor que cae por la cara',4]]],['Inquietud',[['Puede estar sentado quieto',0],['Le cuesta, pero lo consigue',1],['Se mueve con frecuencia',3],['No puede estar quieto unos segundos',5]]],['Pupilas',[['Normales o puntiformes',0],['Posiblemente más grandes',1],['Moderadamente dilatadas',2],['Solo se ve el borde del iris',5]]],['Dolores óseos o articulares',[['No',0],['Molestia difusa leve',1],['Dolor difuso intenso',2],['Se frota articulaciones, no puede estar quieto',4]]],['Rinorrea o lagrimeo',[['No',0],['Congestión nasal u ojos húmedos',1],['Rinorrea o lagrimeo',2],['Rinorrea constante o lágrimas que caen',4]]],['Molestias digestivas (última media hora)',[['No',0],['Retortijones',1],['Náuseas o heces blandas',2],['Vómitos o diarrea',3],['Varios episodios de vómitos o diarrea',5]]],['Temblor (brazos extendidos)',[['No',0],['Se nota, no se ve',1],['Temblor leve visible',2],['Temblor grosero o fasciculaciones',4]]],['Bostezos',[['No',0],['1–2 veces',1],['3 o más veces',2],['Varias veces por minuto',4]]],['Ansiedad o irritabilidad',[['No',0],['Refiere irritabilidad o ansiedad',1],['Claramente irritable o ansioso',2],['Tanto que dificulta la valoración',4]]],['Piel de gallina',[['Piel lisa',0],['Piloerección palpable o visible en brazos',3],['Piloerección prominente',5]]]];
+$('#cows').innerHTML=CW.map((c,i)=>`<label>${esc(c[0])}<select data-w="${i}">${c[1].map(o=>`<option value="${o[1]}">${esc(o[0])} (${o[1]})</option>`).join('')}</select></label>`).join('');
+function calcC(){const t=$$('[data-w]').reduce((s,e)=>s+(+e.value),0);$('#cowsT').textContent=`COWS ${t}`;$('#cowsI').textContent=t<5?'Sin abstinencia significativa (0–4).':t<=12?'Abstinencia leve (5–12).':t<=24?'Abstinencia moderada (13–24): no sigas bajando.':t<=36?'Moderadamente grave (25–36): no sigas bajando.':'Grave (> 36).'}
+$('#cows').addEventListener('input',calcC);calcC();
+
+/* ---------- BENZODIACEPINAS ---------- */
+$('#bA').innerHTML=opt(BZ.map(b=>b[0]),7);$('#bB').innerHTML=opt(BZ.map(b=>b[0]),0);
+function calcB(){
+const bf=$('#bF').value,xi=num($('#bX').value),x=bf==='t'?xi:xi*(+bf);$('#bXu').textContent=bf==='t'?'Dosis total en 24 h (mg)':'Dosis por toma (mg)';
+const A=BZ[+$('#bA').value],B=BZ[+$('#bB').value],pc=+$('#bP').value,w=+$('#bW').value,out=$('#bOut');
+$('#bPv').textContent=pc+' % de la dosis del momento';
+if(!(x>0)){out.innerHTML='<p class="sub">Introduce la dosis.</p>';return}
+const dz=x/A[1]*10,y=dz*B[1]/10;
+const T=$('#bD').checked?BZ[0]:A,step=T===BZ[0]?0.5:T[1]/20;
+let d=Math.round((x/A[1]*T[1])/step)*step,wk=0,g=0;const rows=[{w:0,d}];
+while(d>0&&g++<120){let nd=Math.round(d*(1-pc/100)/step)*step;if(nd>=d)nd=d-step;wk+=w;if(nd<step*1.5){rows.push({w:wk,d:0});break}d=Math.round(nd*1000)/1000;rows.push({w:wk,d})}
+const W=[];
+if($('#bE').checked)W.push('Anciano o insuficiencia hepática: diazepam, clorazepato y clordiazepóxido se acumulan. Prefiere lorazepam, lormetazepam u oxazepam (sin metabolitos activos) y no pases a diazepam.');
+W.push('No asocies opioides ni alcohol sin vigilancia: depresión respiratoria. Precaución en EPOC, SAHS e insuficiencia respiratoria.');
+out.innerHTML=`<div class="sub">${esc(A[0])} ${f(x,2)} mg/día equivale a</div><div class="big">${f(y,2)} mg/día de ${esc(B[0].toLowerCase())}</div>
+<p class="sub">${bf==='t'?'':`${f(xi,2)} mg × ${bf} tomas = ${f(x,2)} mg/día. `}Equivalente de diazepam: ${f(dz,1)} mg/día. Vida media de ${esc(B[0].toLowerCase())}: ${esc(B[2])} h.</p>
+<details open><summary>Dosis según intervalo</summary><div class="scroll"><table class="stack"><thead><tr><th>Pauta</th><th>${esc(B[0])} por toma</th></tr></thead><tbody>${[[4,'Cada 6 h'],[3,'Cada 8 h'],[2,'Cada 12 h'],[1,'Cada 24 h / al acostarse']].map(r=>`<tr><td>${r[1]}</td><td>${f(y/r[0],2)} mg</td></tr>`).join('')}</tbody></table></div><p class="src">Ajusta a la presentación disponible. Las de vida media corta (alprazolam, lorazepam, oxazepam) suelen necesitar 3–4 tomas; las de vida media larga (diazepam, clorazepato, clonazepam) admiten 1–2. Los hipnóticos (lormetazepam, zolpidem, zopiclona), en dosis única al acostarse.</p></details>
+<details open><summary>Ver cálculo</summary><ol class="steps"><li><i class="n">1</i><span>${f(x,2)} mg ÷ ${f(A[1],2)} × 10 = ${f(dz,1)} mg de diazepam (${esc(A[4])})</span></li><li><i class="n">2</i><span>${f(dz,1)} ÷ 10 × ${f(B[1],2)} = <b>${f(y,2)} mg</b> de ${esc(B[0].toLowerCase())} (${esc(B[4])})</span></li></ol></details>
+<div class="note">Las equivalencias son aproximadas y no hay tabla española actualizada. Al cambiar, reparte la dosis según la vida media y ajusta por respuesta clínica.</div>
+${W.map(t=>`<div class="warn">${t}</div>`).join('')}
+<h3 style="font-size:22px;margin:16px 0 6px">Retirada: ${f(rows[rows.length-1].w,0)} semanas</h3><p class="sub">Desde ${esc(T[0].toLowerCase())} ${f(rows[0].d,2)} mg/día, bajando un ${pc} % cada ${w} semana${w>1?'s':''}.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Semana</th><th>${esc(T[0])} mg/día</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${f(r.w,0)}</td><td>${r.d?f(r.d,2):'Suspender'}</td></tr>`).join('')}</tbody></table></div>
+<p class="src">Ritmo habitual: 5–25 % cada 1–4 semanas, más lento en los últimos escalones y si aparece abstinencia. Fuente de equivalencias: NHS Specialist Pharmacy Service 2021; Ashton para bromazepam y clorazepato.</p>${btns('b')}`;
+TXT.b=`${A[0]} ${f(x,2)} mg/día${bf==='t'?'':` (${f(xi,2)} mg × ${bf})`} ≈ ${B[0]} ${f(y,2)} mg/día (diazepam ${f(dz,1)} mg). Por toma: c/6 h ${f(y/4,2)} · c/8 h ${f(y/3,2)} · c/12 h ${f(y/2,2)} · c/24 h ${f(y,2)} mg. Retirada: ${T[0]} desde ${f(rows[0].d,2)} mg/día, −${pc} % cada ${w} sem (${f(rows[rows.length-1].w,0)} semanas).`;
+}
+['#bA','#bF','#bB','#bX','#bP','#bW','#bD','#bE'].forEach(s=>$(s).addEventListener('input',calcB));calcB();
+
+/* ---------- CORTICOIDES ---------- */
+$('#cA').innerHTML=opt(CS.map(c=>c[0]),2);$('#cB').innerHTML=opt(CS.map(c=>c[0]),7);
+function calcCS(){
+const cf=$('#cF').value,xi=num($('#cX').value),x=cf==='t'?xi:xi*(+cf);$('#cXu').textContent=cf==='t'?'Dosis total en 24 h (mg)':'Dosis por toma (mg)';
+const A=CS[+$('#cA').value],B=CS[+$('#cB').value],sw=num($('#cS').value),out=$('#cOut');
+if(!(x>0)){out.innerHTML='<p class="sub">Introduce la dosis.</p>';return}
+const pe=x/A[1]*5,y=pe*B[1]/5;
+const alt=(A[4]||B[4])?pe*(B[4]||B[1])/5*(A[1]/(A[4]||A[1])):null;
+const W=[];
+if(A[3]!==B[3])W.push(`Vida media distinta (${A[3]} h → ${B[3]} h): ajusta el número de tomas.`);
+if(A[2]>0&&B[2]===0)W.push(`${B[0]} no tiene efecto mineralocorticoide: si el paciente tiene insuficiencia suprarrenal primaria, añade fludrocortisona.`);
+let tap='';const noc=$('#cN').checked,cus=$('#cC').checked;
+const risk=(sw<3&&!noc&&!cus)?0:(pe>=20||noc||cus)?2:1;
+const RK=['Improbable (menos de 3 semanas)','Intermedio (10–20 mg/día de prednisona, o menos de 10 mg durante semanas)','Probable (≥ 20 mg/día de prednisona más de 3 semanas, dosis nocturna o aspecto cushingoide)'];
+const band=sw<13?0:sw<52?1:2,BL=['menos de 3 meses','3–12 meses','más de 12 meses'];if(!cRu)$('#cR').value=band;const rv=+$('#cR').value;
+const riskH=`<div class="note"><b>Riesgo de insuficiencia suprarrenal:</b> ${RK[risk]}.</div>`;
+if(risk===0)tap=riskH+'<div class="note">Menos de 3–4 semanas: puede suspenderse sin pauta descendente, sea cual sea la dosis, salvo ciclos repetidos o insuficiencia suprarrenal previa.</div>';
+else{let d=pe,wk=0;const r=[{w:0,d,t:''}];let g=0;
+while(d>0&&g++<80){let dec,ww;if(rv===0){if(d>20)dec=10;else if(d>10)dec=5;else if(d>5)dec=2.5;else dec=5;ww=1}else{const iw=rv===2?4:2;if(d>40){dec=rv===2?5:10;ww=1}else if(d>20){dec=5;ww=1}else if(d>10){dec=2.5;ww=iw}else if(d>5){dec=1;ww=iw}else{dec=1;ww=4}}
+let nd=Math.round((d-dec)*10)/10;if(d>10&&nd<10)nd=10;if(d>5&&nd<5)nd=5;if(d>20&&nd<20)nd=20;if(d>40&&nd<40)nd=40;wk+=ww;d=Math.max(0,nd);r.push({w:wk,d,t:rv===0?(d===5?'1 semana y suspender':''):d<5?'Solo si no hay síntomas o el cortisol es normal':d===5?'Dosis fisiológica: valora cortisol basal':''})}
+const w5=(r.find(z=>z.d<=5)||r[r.length-1]).w;
+tap=riskH+`<h3 style="font-size:22px;margin:16px 0 6px">Retirada: ${w5} semanas hasta dosis fisiológica</h3><p class="sub">Tratamiento de ${BL[band]}. Ritmo ${['rápido: −10 mg/semana hasta 20 mg, −5 mg/semana hasta 10 mg, −2,5 mg/semana hasta 5 mg y suspender','estándar: −5 a −10 mg/semana hasta 20 mg, después −2,5 mg y −1 mg cada 2 semanas','lento: −5 mg/semana hasta 20 mg, después −2,5 mg y −1 mg cada 4 semanas'][rv]}.</p>${rv===0&&risk===2&&band>0?'<div class="warn">Ritmo rápido con tratamiento de más de 3 meses: riesgo de insuficiencia suprarrenal. Valora el ritmo estándar o lento.</div>':''}<div class="scroll"><table class="stack"><thead><tr><th>Semana</th><th>Prednisona mg/día</th><th>${esc(A[0])} mg/día</th><th>Nota</th></tr></thead><tbody>${r.map(z=>`<tr><td>${z.w}</td><td>${z.d?f(z.d,1):'Suspender'}</td><td>${z.d?f(z.d*A[1]/5,2):'—'}</td><td>${z.t}</td></tr>`).join('')}</tbody></table></div>
+<div class="note"><b>Al llegar a 5 mg de prednisona</b> (≈ hidrocortisona 15–25 mg): sigue bajando 1 mg cada 4 semanas vigilando síntomas, o mide el cortisol basal a las 8 h. &gt; 10 µg/dL (300 nmol/L): recuperado, puede suspenderse. 5–10 µg/dL: mantener dosis fisiológica y repetir. &lt; 5 µg/dL (150 nmol/L): mantener y repetir en meses. Sin recuperación tras 1 año: Endocrinología. Alternativa si no hay prednisona a dosis bajas: hidrocortisona 20 mg, bajando de 5 en 5 mg.</div>
+<div class="warn">Explica las dosis de estrés (duplicar la dosis con fiebre o enfermedad intercurrente) y los síntomas de insuficiencia suprarrenal. En la insuficiencia suprarrenal inducida por corticoides no se usa fludrocortisona. Si llevaba dexametasona o betametasona, pasa a prednisona o hidrocortisona para la retirada.</div>
+<p class="src">Ritmos por tramo de dosis y umbrales de riesgo: guía ESE/Endocrine Society 2024, resumida por el Portal del Medicamento de Sacyl (2026). El ritmo rápido es la práctica habitual en ciclos cortos y es más rápido que la tabla de la ESE, pensada para tratamientos prolongados; el estándar y el lento siguen esa tabla, con el intervalo de 1–4 semanas alargado según la duración (criterio de esta app). Puedes cambiar el ritmo manualmente.</p>`}
+out.innerHTML=`<div class="sub">${esc(A[0])} ${f(x,2)} mg/día equivale a</div><div class="big">${f(y,2)} mg/día de ${esc(B[0].toLowerCase())}</div>
+${alt&&Math.abs(alt-y)>0.01?`<p class="sub">Con los valores de la ESE 2024 / otras tablas: ${f(alt,2)} mg/día.</p>`:''}
+<details open><summary>Dosis según intervalo</summary><div class="scroll"><table class="stack"><thead><tr><th>Pauta</th><th>${esc(B[0])} por toma</th></tr></thead><tbody>${[[4,'Cada 6 h'],[3,'Cada 8 h'],[2,'Cada 12 h'],[1,'Cada 24 h (por la mañana)']].map(r=>`<tr><td>${r[1]}</td><td>${f(y/r[0],2)} mg</td></tr>`).join('')}</tbody></table></div><p class="src">Prednisona, prednisolona, metilprednisolona y deflazacort: mejor en dosis única matutina. Hidrocortisona: 2–3 tomas, la mayor por la mañana. Dexametasona: cada 6–8 h en procesos agudos (edema cerebral, vía aérea); cada 24 h si es de mantenimiento.</p></details>
+<p class="sub">${cf==='t'?'':`${f(xi,2)} mg × ${cf} tomas = ${f(x,2)} mg/día. `}Equivalente de prednisona: ${f(pe,1)} mg/día. Potencia glucocorticoide de ${esc(B[0].toLowerCase())}: ${f(20/B[1],1)} (hidrocortisona = 1); mineralocorticoide: ${f(B[2],1)}.</p>
+<details open><summary>Ver cálculo</summary><ol class="steps"><li><i class="n">1</i><span>${f(x,2)} ÷ ${f(A[1],2)} × 5 = ${f(pe,1)} mg de prednisona (${esc(A[5])})</span></li><li><i class="n">2</i><span>${f(pe,1)} ÷ 5 × ${f(B[1],2)} = <b>${f(y,2)} mg</b> de ${esc(B[0].toLowerCase())} (${esc(B[5])})</span></li></ol></details>
+${W.map(t=>`<div class="warn">${t}</div>`).join('')}${tap}${btns('c')}`;
+TXT.c=`${A[0]} ${f(x,2)} mg/día${cf==='t'?'':` (${f(xi,2)} mg × ${cf})`} ≈ ${B[0]} ${f(y,2)} mg/día (prednisona ${f(pe,1)} mg/día). Por toma: c/6 h ${f(y/4,2)} · c/8 h ${f(y/3,2)} · c/12 h ${f(y/2,2)} · c/24 h ${f(y,2)} mg.`;
+}
+let cRu=false;$('#cR').addEventListener('input',()=>{cRu=true;calcCS()});$('#cS').addEventListener('input',()=>{cRu=false});
+['#cA','#cF','#cB','#cX','#cS','#cN','#cC'].forEach(s=>$(s).addEventListener('input',calcCS));calcCS();
+
+/* ---------- TABLAS ---------- */
+const tb=(h,rows)=>`<div class="scroll"><table class="stack"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+const SRC=[['Ministerio de Sanidad (2025). Uso de opioides para el dolor crónico no oncológico: algoritmos y anexos','https://www.sanidad.gob.es/areas/farmacia/publicaciones/planOptimizacion/unoAnalgesicosOpioides.htm'],['SEFH, Grupo Dolor. Newsletter de diciembre de 2024: rotación de analgésicos opioides','https://sefh.es/fichadjuntos/newsletter-gt-dolor-dic24.pdf'],['SERGAS. Rotación de opioides','https://sergas.gal/Asistencia-sanitaria/Documents/1414/3.4_Rotacion_de_opioides.pdf'],['SERGAS. Suspensión del tratamiento con opioides','https://sergas.gal/Asistencia-sanitaria/Documents/1414/3.5_Suspension_do_tratamento.pdf'],['Junta de Andalucía. GPC Uso seguro de opioides en pacientes en situación terminal (guía rápida)','https://cdn.juntadeandalucia.es/export/drupaljda/salud_5af19569bb553_guia_rapida_opioides.pdf'],['AdrenoSEEN (SEEN). Insuficiencia suprarrenal: prevención, diagnóstico y tratamiento','https://www.seen.es/ModulGEX/workspace/publico/modulos/web/docs/apartados/8135/281025_095000_8147527226.pdf'],['Portal del Medicamento de Sacyl (2026). Reducción gradual de corticoides','https://www.saludcastillayleon.es/portalmedicamento/es/noticias-destacados/destacados/recomendaciones-reduccion-gradual-corticoides-evitar-insufi'],['NHS Specialist Pharmacy Service (2021). Equivalent doses of oral benzodiazepines',null],['CIMA-AEMPS. Fichas técnicas','https://cima.aemps.es']];
+$('#tabs2').innerHTML=`<div class="card"><h3 style="font-size:22px;margin-bottom:8px">Opioides: factor de conversión a morfina oral (DEM)</h3>
+${tb(['Fármaco','Factor','Rango','Fuente'],OP.filter(o=>o.k!=='tm'&&o.id!=='mt').map(o=>[esc(o.n)+(o.k==='td'||o.k==='perf'?' (µg/h)':' (mg/día)'),f(o.f,3),o.r,`<span class="src">${esc(o.s)}</span>`]))}
+<p class="src">DEM/día = dosis × factor. Para parches y perfusión de fentanilo, el factor se aplica a los µg/h. Fentanilo transmucoso: sin equivalencia, se titula aparte. Dosis máximas: tapentadol 500 mg/día, tramadol 400 mg/día, codeína 240 mg/día.</p>
+<h3 style="font-size:20px;margin:16px 0 8px">Metadona</h3>${tb(['DEM (mg/día)','Morfina:metadona (destino, Ripamonti)'],[['≤ 90','4:1'],['91–300','8:1'],['> 300','12:1']])}
+${tb(['Metadona (mg/día)','Factor DEM (origen, Ministerio 2025)'],[['≤ 20','×4'],['21–40','×8'],['41–60','×10'],['> 60','×12']])}
+<h3 style="font-size:20px;margin:16px 0 8px">Ajuste renal (Ministerio 2025, tabla 2.B.1)</h3>${tb(['Fármaco',...FGL.slice(1)],Object.entries(REN).map(([k,v])=>[k[0].toUpperCase()+k.slice(1),...v.map(esc)]))}
+<h3 style="font-size:20px;margin:16px 0 8px">Ajuste hepático (Ministerio 2025, tabla 2.B.2)</h3>${tb(['Fármaco','Recomendación'],Object.entries(HEP).map(([k,v])=>[k[0].toUpperCase()+k.slice(1),esc(v)]))}
+<p class="src">* Codeína y petidina no figuran en las tablas del Ministerio: recomendación habitual por sus metabolitos.</p></div>
+<div class="card" style="margin-top:14px"><h3 style="font-size:22px;margin-bottom:8px">Benzodiacepinas: dosis equivalente a 10 mg de diazepam</h3>${tb(['Fármaco','Dosis (mg)','Vida media (h)','Acción','Fuente'],BZ.map(b=>[b[0],f(b[1],2),b[2],b[3],`<span class="src">${b[4]}</span>`]))}<p class="src">Midazolam y ketazolam no se incluyen por falta de una equivalencia oral fiable.</p></div>
+<div class="card" style="margin-top:14px"><h3 style="font-size:22px;margin-bottom:8px">Corticoides: dosis equivalente a 5 mg de prednisona</h3>${tb(['Fármaco','Dosis (mg)','Potencia GC','Potencia MC','Vida media biológica (h)','Fuente'],CS.map(c=>[c[0],f(c[1],2)+(c[4]?` (alt. ${f(c[4],2)})`:''),f(20/c[1],1),f(c[2],1),c[3],`<span class="src">${c[5]}</span>`]))}<p class="src">Fludrocortisona: potencia mineralocorticoide 125–150 y glucocorticoide 10; solo se usa como mineralocorticoide.</p></div>
+<div class="card" style="margin-top:14px"><h3 style="font-size:22px;margin-bottom:8px">Fuentes</h3><ol>${SRC.map(s=>`<li style="margin-bottom:6px">${s[1]?`<a href="${s[1]}">${esc(s[0])}</a>`:esc(s[0])}</li>`).join('')}</ol></div>`;
+
+/* ---------- NAVEGACIÓN ---------- */
+const TABS=['opioides','retirada','benzodiacepinas','corticoides','tablas'];
+function show(){const h=location.hash.slice(1),t=TABS.includes(h)?h:'opioides';$$('.panel').forEach(p=>p.hidden=p.id!==t);$$('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+t?'page':'false'))}
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});show();renderH();
+}
+</script>
+<script>
+if('serviceWorker' in navigator){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>
